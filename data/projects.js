@@ -395,6 +395,11 @@ window.PROJECTS = [
         "label": "소개 화면 캡처"
       },
       {
+        "tab": "배경",
+        "file": "north-f/north-f_여대공_전신.jpg",
+        "label": "여대공 전신 이미지"
+      },
+      {
         "tab": "과정",
         "file": "north-f/north-f_여대공_1.jpg",
         "label": "여대공 이미지: 전투"

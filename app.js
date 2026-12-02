@@ -728,8 +728,9 @@
           '<p class="one">' + esc(p.oneLine) + "</p>" +
           '<div class="sheet-scroll' + (tab === "요약" ? "" : " big") + '" role="tabpanel">' + body + "</div>" +
         "</div>" +
-        '<div class="board-wrap">' +
+        '<div class="board-wrap' + (pieces.length ? " has-pieces" : "") + '">' +
           '<div class="board' + (pieces.length === 1 ? " one" : "") + '">' + board + "</div>" +
+          (pieces.length > 1 ? '<div class="swipe-hint" aria-hidden="true"><span>' + px("left", 1) + " 옆으로 넘겨 보기 " + px("right", 1) + '</span><b class="swipe-count">1 / ' + pieces.length + "</b></div>" : "") +
           '<img class="board-stamp" src="img/deco/stamp_paw.png" alt="" aria-hidden="true">' +
         "</div>" +
       "</div>";
@@ -743,6 +744,7 @@
         var inner = img.closest(".piece-inner"), piece = img.closest(".piece"), face = img.closest(".face");
         if (!inner || !piece || !face) return;
         piece.dataset.r = r;
+        piece.style.setProperty("--pr", r);   // 폰에서 옆으로 넘기는 사진판: 사진 비율대로 너비를 정한다
         // 댓글처럼 옆으로 긴 조각은 사진판 한 줄을 다 쓴다
         piece.classList.toggle("wide", r > 2.3 || piece.hasAttribute("data-wide"));
         // 폴라로이드 여백을 뺀 안쪽이 사진 비율과 같아지도록 틀 크기를 맞춘다(사진이 잘리지 않게)
@@ -766,6 +768,25 @@
       });
     });
     fitBoard();
+    // 폰: 옆으로 넘기는 사진판에 지금 몇 번째 사진인지 표시
+    var swipeBoard = file.querySelector(".board-wrap.has-pieces > .board");
+    var swipeCount = file.querySelector(".swipe-count");
+    if (swipeBoard && swipeCount) {
+      var swipePieces = Array.prototype.slice.call(swipeBoard.querySelectorAll(".piece"));
+      var swipeTick = null;
+      swipeBoard.addEventListener("scroll", function () {
+        if (swipeTick) return;
+        swipeTick = requestAnimationFrame(function () {
+          swipeTick = null;
+          var box = swipeBoard.getBoundingClientRect(), mid = box.left + box.width / 2, best = 0, bestD = Infinity;
+          swipePieces.forEach(function (pc, n) {
+            var r = pc.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid);
+            if (d < bestD) { bestD = d; best = n; }
+          });
+          swipeCount.textContent = (best + 1) + " / " + swipePieces.length;
+        });
+      }, { passive: true });
+    }
   }
 
   function openFile(id, tabIndex) {

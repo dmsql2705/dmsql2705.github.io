@@ -1187,3 +1187,40 @@ a.piece-inner { text-decoration: none; color: inherit; }
   .ftab[aria-selected="true"] { padding-bottom: 14px; margin-bottom: -2px; }
   .file-body::before { display: none; }
 }
+
+/* 넓은 화면에서는 넘기기 안내를 숨긴다 */
+.swipe-hint { display: none; }
+/* 폰 서류철: 사진은 글 위에 놓고, 옆으로 넘겨 본다 */
+@media (max-width: 899px) {
+  .board-wrap.has-pieces { order: -1; margin: -8px -14px 0; }
+  .board-wrap.has-pieces > .board {
+    display: flex; align-items: center; gap: 22px;
+    overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding: 0 14px;
+    padding: 28px 14px 30px;
+    scrollbar-width: none;
+  }
+  .board-wrap.has-pieces > .board::-webkit-scrollbar { display: none; }
+  .board-wrap.has-pieces > .board .pair { display: contents; }
+  .board-wrap.has-pieces > .board .piece {
+    flex: 0 0 auto; width: min(78vw, calc(44vh * var(--pr, 1.33))); max-width: 78vw;
+    margin: 0; justify-self: auto; scroll-snap-align: center;
+    transform: rotate(calc(var(--r) * .5));
+  }
+  .board-wrap.has-pieces > .board .piece.wide { width: 84vw; max-width: 84vw; }
+  .board-wrap.has-pieces > .board > .piece:only-child { margin-inline: auto; }
+  .board-wrap.has-pieces > .board .pair-arrow { position: static; flex: 0 0 auto; transform: rotate(-6deg); margin: 0 -10px; }
+  .board-wrap.has-pieces .piece-note { right: 0; bottom: -14px; white-space: normal; max-width: 90%; width: auto; }
+  .board-wrap.has-pieces .board-stamp { position: absolute; right: 10px; bottom: 6px; margin: 0; width: 46px; }
+  .swipe-hint {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    margin: -12px 0 2px; font: 600 12.5px var(--f-body); color: rgba(91, 26, 43, .7);
+  }
+  .swipe-hint span { display: inline-flex; align-items: center; gap: 6px; }
+  .swipe-hint b { padding: 2px 8px; background: var(--ink); color: var(--yellow-l); font: 11px var(--f-px); }
+}
+@media (max-width: 899px) {
+  .file-body { grid-template-columns: minmax(0, 1fr); }
+  .board-wrap.has-pieces { min-width: 0; }
+  .board-wrap.has-pieces > .board { width: 100%; min-width: 0; }
+}
