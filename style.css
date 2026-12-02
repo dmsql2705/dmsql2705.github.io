@@ -1235,3 +1235,8 @@ a.piece-inner { text-decoration: none; color: inherit; }
   .contact { align-items: stretch; padding-top: 20px; padding-bottom: 24px; }
   .contact .envelope { margin-top: 64px; flex: 0 0 auto; }
 }
+/* 폰 사진판: 전·후 화살표는 두 사진 사이 틈 한가운데에 겹쳐 놓는다 */
+@media (max-width: 899px) {
+  .board-wrap.has-pieces > .board .pair-arrow { position: relative; left: auto; top: auto; flex: 0 0 0; width: 0; height: 44px; margin: 0 -11px; z-index: 6; transform: none; align-self: center; }
+  .board-wrap.has-pieces > .board .pair-arrow svg { position: absolute; left: 50%; top: 50%; width: 48px; height: auto; transform: translate(-50%, -50%) rotate(-6deg); }
+}

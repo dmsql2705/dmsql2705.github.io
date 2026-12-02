@@ -706,8 +706,9 @@
     for (var k = 0; k < pieces.length; k++) {
       var a = pieces[k], b = pieces[k + 1];
       if (a.pair && b && b.pair === a.pair) {
-        boardHtml += '<div class="pair">' + pieceHtml(a, k) + pieceHtml(b, k + 1) +
-          '<span class="pair-arrow" aria-hidden="true">' + px("arrow", 4) + "</span></div>";
+        // 화살표를 두 사진 사이에 둔다(폰에서 옆으로 넘길 때 전 → 후 순서로 보이게)
+        boardHtml += '<div class="pair">' + pieceHtml(a, k) +
+          '<span class="pair-arrow" aria-hidden="true">' + px("arrow", 4) + "</span>" + pieceHtml(b, k + 1) + "</div>";
         k++;
       } else boardHtml += pieceHtml(a, k);
     }
