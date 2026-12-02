@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>올라운더는 오늘도 일을 구해요</title>
+<meta name="description" content="지은비의 방탈출형 포트폴리오. AI & 창업의 방.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="desk">
+  <div class="folder" id="folder">
+    <!-- 책상 위 소품: 모두 코드로 그린 것 -->
+    <div class="prop-grid" aria-hidden="true"></div>
+    <div class="prop-paper" aria-hidden="true"></div>
+    <div class="folder-label" aria-hidden="true"><span>지은비</span> 지원 서류 · AI & 창업의 방</div>
+
+    <!-- 왼쪽 이력서 (모바일에서는 서랍) -->
+    <aside class="resume" id="resume" aria-label="이력서"></aside>
+
+    <section class="main">
+      <nav class="tabs" id="menu" aria-label="메뉴"></nav>
+      <div class="timecard" id="timecard" aria-label="오늘의 근무 기록"></div>
+      <div class="frame">
+        <main id="screen"></main>
+      </div>
+    </section>
+    <img class="stamp" src="img/deco/stamp_today.png" alt="" aria-hidden="true">
+  </div>
+
+  <button class="drawer-btn" id="drawer-btn" aria-label="이력서 열기" aria-expanded="false"></button>
+</div>
+
+<!-- 서류철: 화면 위에 열린다 -->
+<div id="file-layer" hidden>
+  <article id="file" role="dialog" aria-modal="true" aria-labelledby="file-title"></article>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<audio id="squeak" src="img/mascot/squeak_trimmed.mp3" preload="auto"></audio>
+
+<script src="data/projects.js"></script>
+<script src="data/scenes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
