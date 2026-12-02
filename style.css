@@ -1224,3 +1224,14 @@ a.piece-inner { text-decoration: none; color: inherit; }
   .board-wrap.has-pieces { min-width: 0; }
   .board-wrap.has-pieces > .board { width: 100%; min-width: 0; }
 }
+
+/* 폰: 공사 중·연락 화면은 내용을 종이 가운데로 내리고, 공사 테이프가 제목을 가리지 않게 */
+@media (max-width: 899px) {
+  .construction, .contact { display: flex; flex-direction: column; justify-content: center; justify-content: safe center; align-items: center; overflow: auto; }
+  .construction { padding-top: 72px; padding-bottom: 28px; }
+  .construction .caution { top: 18px; }
+  .construction .ps-head { margin-bottom: 10px; }
+  .construction .doors-row { margin-bottom: 34px; }
+  .contact { align-items: stretch; padding-top: 20px; padding-bottom: 24px; }
+  .contact .envelope { margin-top: 64px; flex: 0 0 auto; }
+}
