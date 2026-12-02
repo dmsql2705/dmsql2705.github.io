@@ -1177,3 +1177,13 @@ a.piece-inner { text-decoration: none; color: inherit; }
   .about-top > :first-child { grid-column: 1 / -1; }
   .about-top > :first-child .skills { max-width: 460px; margin-inline: auto; }
 }
+
+/* 폰 서류철: 탭이 종이에 붙어 있게(뒤 탭일수록 키가 큰 인덱스), 뒤 화면이 비치지 않게 */
+@media (max-width: 899px) {
+  #file-layer { background: #3b1a12; }
+  .file-tabs { top: 0; height: 60px; padding-top: 0; align-items: flex-end; }
+  .ftab, .ftab:hover, .ftab[aria-selected="true"] { transform: none; }
+  .ftab { padding-top: calc(8px - var(--lift, 0px)); padding-bottom: 12px; }
+  .ftab[aria-selected="true"] { padding-bottom: 14px; margin-bottom: -2px; }
+  .file-body::before { display: none; }
+}
